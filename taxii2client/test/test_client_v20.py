@@ -733,6 +733,44 @@ def test_get_collection_objects(collection):
     assert len(response["objects"]) == 1
 
 
+@pytest.mark.parametrize("method_name, endpoint_url, initial_response, content_type", [
+    ("get_objects", GET_OBJECTS_URL, GET_OBJECTS_RESPONSE, MEDIA_TYPE_STIX_V20),
+    ("get_manifest", MANIFEST_URL, GET_MANIFEST_RESPONSE, MEDIA_TYPE_TAXII_V20),
+])
+@pytest.mark.parametrize("per_request", [0, 10])
+@pytest.mark.parametrize("has_first_page", [False, True])
+@responses.activate
+def test_pagination_stops_on_empty_page_without_content_range(
+        collection, method_name, endpoint_url, initial_response, content_type,
+        per_request, has_first_page):
+    initial_page = json.loads(initial_response)
+    if has_first_page:
+        responses.add(responses.GET, endpoint_url, initial_response,
+                      status=200, content_type=content_type)
+
+    empty_page = dict(initial_page, objects=[])
+    if method_name == "get_manifest":
+        del empty_page["objects"]
+    responses.add(responses.GET, endpoint_url, json.dumps(empty_page),
+                  status=200, content_type=content_type)
+
+    pages = as_pages(getattr(collection, method_name), per_request=per_request)
+    if has_first_page:
+        assert next(pages).json() == initial_page
+    assert next(pages).json() == empty_page
+    with pytest.raises(StopIteration):
+        next(pages)
+
+    page_requests = [call.request for call in responses.calls
+                     if call.request.url == endpoint_url]
+    assert len(page_requests) == (2 if has_first_page else 1)
+    if has_first_page:
+        page_size = len(initial_page["objects"])
+        assert page_requests[-1].headers["Range"] == "items={}-{}".format(
+            page_size, 2 * page_size - 1,
+        )
+
+
 @responses.activate
 def test_get_object(collection):
     responses.add(responses.GET, GET_OBJECT_URL, GET_OBJECT_RESPONSE,
