@@ -31,10 +31,14 @@ def as_pages(func, start=0, per_request=0, *args, **kwargs):
         per_request (int): How many items per request. Default 0.
 
     Use args or kwargs to pass filter information or other arguments required to make the call.
+    An empty page without a usable Content-Range header is yielded once before
+    iteration stops.
     """
     resp = func(start=start, per_request=per_request, *args, **kwargs)
     yield resp
     total_obtained, total_available = _grab_total_items(resp)
+    if total_obtained == 0:
+        return
 
     if total_available > per_request and total_obtained != per_request and total_obtained != float("inf"):
         log.warning("TAXII Server Response with different amount of objects! Setting per_request=%s", total_obtained)
@@ -47,6 +51,8 @@ def as_pages(func, start=0, per_request=0, *args, **kwargs):
         yield resp
 
         total_in_request, total_available = _grab_total_items(resp)
+        if total_in_request == 0:
+            return
         start += per_request
 
 
