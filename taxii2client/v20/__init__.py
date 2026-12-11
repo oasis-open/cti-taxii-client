@@ -103,7 +103,8 @@ class Status(_TAXIIEndpoint):
             status_info (dict): Parsed JSON representing a response from the
                 status endpoint, if already known.  If not given, the
                 endpoint will be queried. (optional)
-            verify (bool): validate the entity credentials. (default: True)
+            verify (bool or str): Verify the server's TLS certificate (default: True).
+                Pass a path to a CA bundle to use it for verification.
             proxies (dict): key/value pair for http/https proxy settings.
                 (optional)
             cert (str or tuple): SSL client certificate default, if String,
@@ -267,13 +268,10 @@ class Collection(_TAXIIEndpoint):
             url (str): A TAXII endpoint for a collection
             user (str): User name for authentication (optional)
             password (str): Password for authentication (optional)
-            verify (bool): Either a boolean, in which case it controls whether
-                we verify the server's TLS certificate, or a string, in which
-                case it must be a path to a CA bundle to use. Defaults to
-                `True` (optional)
             conn (_HTTPConnection): A connection to reuse (optional)
             collection_info: Collection metadata, if known in advance (optional)
-            verify (bool): validate the entity credentials. (default: True)
+            verify (bool or str): Verify the server's TLS certificate (default: True).
+                Pass a path to a CA bundle to use it for verification.
             proxies (dict): key/value pair for http/https proxy settings.
                 (optional)
             cert (str or tuple): SSL client certificate default, if String,
@@ -563,7 +561,8 @@ class ApiRoot(_TAXIIEndpoint):
             password (str): password for authentication (optional)
             conn (_HTTPConnection): reuse connection object, as an alternative
                 to providing username/password
-            verify (bool): validate the entity credentials. (default: True)
+            verify (bool or str): Verify the server's TLS certificate (default: True).
+                Pass a path to a CA bundle to use it for verification.
             proxies (dict): key/value pair for http/https proxy settings.
                 (optional)
             cert (str or tuple): SSL client certificate default, if String,
@@ -709,7 +708,8 @@ class Server(_TAXIIEndpoint):
             password (str): password for authentication (optional)
             conn (_HTTPConnection): reuse connection object, as an alternative
                 to providing username/password
-            verify (bool): validate the entity credentials. (default: True)
+            verify (bool or str): Verify the server's TLS certificate (default: True).
+                Pass a path to a CA bundle to use it for verification.
             proxies (dict): key/value pair for http/https proxy settings.
                 (optional)
             cert (str or tuple): SSL client certificate default, if String,

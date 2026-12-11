@@ -55,6 +55,13 @@ version you can perform the following:
    from taxii2client.v21 import Server
    server = Server('https://example.com/taxii2/', user='user_id', password='user_password')
 
+If the server uses a private certificate authority, supply its CA bundle
+with ``verify`` to keep server certificate verification enabled:
+
+.. code-block:: python
+
+   server = Server('https://example.com/taxii2/', verify='/etc/taxii/ca-bundle.pem')
+
 Once you have instantiated a ``Server`` object, you can get all metadata about
 its contents via its properties:
 
