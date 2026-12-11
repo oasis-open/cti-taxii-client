@@ -4,6 +4,11 @@ API Reference
 This section of documentation contains information on all of the classes and
 functions in the ``taxii2client`` API, as given by the package's docstrings.
 
+The TAXII 2.0 and 2.1 clients verify the server's TLS certificate by default.
+For a server that uses a private certificate authority, pass the path to its
+CA bundle in ``verify``. The separate ``cert`` parameter supplies a client
+certificate when the server requires mutual TLS.
+
 Subpackages
 -----------
 

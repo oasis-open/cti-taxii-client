@@ -158,7 +158,8 @@ class _TAXIIEndpoint(object):
         Args:
             user (str): username for authentication (optional)
             password (str): password for authentication (optional)
-            verify (bool): validate the entity credentials (default: True)
+            verify (bool or str): Verify the server's TLS certificate (default: True).
+                Pass a path to a CA bundle to use it for verification.
             conn (_HTTPConnection): A connection to reuse (optional)
             proxies (dict): key/value pair for http/https proxy settings.
                 (optional)
@@ -247,7 +248,8 @@ class _HTTPConnection(object):
         Args:
             user (str): username for authentication (optional)
             password (str): password for authentication (optional)
-            verify (bool): validate the entity credentials. (default: True)
+            verify (bool or str): Verify the server's TLS certificate (default: True).
+                Pass a path to a CA bundle to use it for verification.
             proxies (dict): key/value pair for http/https proxy settings.
                 (optional)
             user_agent (str): A value to use for the User-Agent header in
